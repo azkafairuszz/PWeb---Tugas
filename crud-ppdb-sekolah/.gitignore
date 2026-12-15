@@ -1,0 +1,3 @@
+uploads/foto/*
+!uploads/foto/.htaccess
+!uploads/foto/.gitkeep
