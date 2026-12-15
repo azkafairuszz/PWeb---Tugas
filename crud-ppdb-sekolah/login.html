@@ -54,7 +54,8 @@
           <p class="form-intro">
             Silakan masuk menggunakan email dan password yang telah didaftarkan.
           </p>
-          <form action="#" method="post">
+          <div id="alert-box"></div>
+          <form action="proses/login.php" method="POST">
             <label for="email">Email</label
             ><input
               id="email"
@@ -95,5 +96,16 @@
         <p class="copyright">© 2026 SMA Negeri 1 Kudus · PPDB Online</p>
       </section>
     </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const alertBox = document.getElementById("alert-box");
+      if (params.get("status") === "register_sukses") {
+        alertBox.innerHTML =
+          '<p style="background:#dcfce7;color:#166534;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:0.9rem;">Registrasi berhasil! Silakan login.</p>';
+      } else if (params.get("error") === "login_gagal") {
+        alertBox.innerHTML =
+          '<p style="background:#fee2e2;color:#991b1b;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:0.9rem;">Email atau password salah.</p>';
+      }
+    </script>
   </body>
 </html>
