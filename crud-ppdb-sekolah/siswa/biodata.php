@@ -1,6 +1,7 @@
 <?php
 
 require_once '../includes/auth.php';
+require_once '../includes/pdf_helper.php';
 
 // Hanya peserta yang boleh membuka halaman ini
 require_roles(['siswa']);
@@ -18,6 +19,7 @@ $stmt->bind_param("i", $user_id);
 $stmt->execute();
 
 $biodata = $stmt->get_result()->fetch_assoc() ?: [];
+$siapCetak = !empty($biodata) && biodata_lengkap($biodata);
 
 // Fungsi untuk mengamankan output HTML
 $v = fn(string $k) => htmlspecialchars(
@@ -51,7 +53,10 @@ $pesanError = [
         'Foto gagal diunggah. Coba lagi.',
 
     'gagal_simpan' =>
-        'Biodata gagal disimpan. Coba lagi beberapa saat.'
+        'Biodata gagal disimpan. Coba lagi beberapa saat.',
+
+    'biodata_belum_lengkap' =>
+        'Lengkapi seluruh biodata dan unggah pas foto terlebih dahulu sebelum mengunduh bukti pendaftaran.'
 
 ];
 
@@ -152,13 +157,21 @@ $badgeClass = [
             color: #991b1b;
         }
 
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
         .status-badge {
             display: inline-block;
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 20px;
             text-transform: uppercase;
         }
 
@@ -175,6 +188,26 @@ $badgeClass = [
         .badge-no {
             background: #fee2e2;
             color: #991b1b;
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: #15803d;
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .btn-download:hover {
+            background: #166534;
+        }
+
+        .download-hint {
+            font-size: 0.82rem;
+            color: #64748b;
         }
 
         .form-group {
@@ -344,10 +377,31 @@ $badgeClass = [
 
     <?php if (!empty($biodata)): ?>
 
-        <div class="status-badge <?= $badgeClass ?>">
+        <div class="status-row">
 
-            Status Verifikasi:
-            <?= $v('status_verifikasi') ?>
+            <div class="status-badge <?= $badgeClass ?>">
+
+                Status Verifikasi:
+                <?= $v('status_verifikasi') ?>
+
+            </div>
+
+            <?php if ($siapCetak): ?>
+
+                <a
+                    href="cetak_bukti.php"
+                    class="btn-download"
+                >
+                    Download Bukti Pendaftaran (PDF)
+                </a>
+
+            <?php else: ?>
+
+                <span class="download-hint">
+                    Simpan biodata lengkap &amp; pas foto untuk mengunduh bukti PDF.
+                </span>
+
+            <?php endif; ?>
 
         </div>
 

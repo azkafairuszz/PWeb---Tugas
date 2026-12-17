@@ -91,6 +91,11 @@ $pending = (int) $conn->query("
             padding: 10px 16px;
             border-radius: 8px;
             display: inline-block;
+            text-decoration: none;
+        }
+
+        .actions a.btn-pdf {
+            background: #15803d;
         }
 
         .muted {
@@ -161,7 +166,11 @@ $pending = (int) $conn->query("
         </a>
 
         <a href="../petugas/verifikasi.php">
-            Data & Verifikasi Peserta
+            Data &amp; Verifikasi Peserta
+        </a>
+
+        <a class="btn-pdf" href="../petugas/cetak_laporan.php">
+            Download Laporan PDF
         </a>
 
         <a href="logs.php">
@@ -178,7 +187,8 @@ $pending = (int) $conn->query("
 
     <p class="muted">
         Admin dapat mengelola akun seluruh role,
-        memantau data peserta, dan melihat catatan aktivitas.
+        memantau data peserta, mengunduh laporan PDF pendaftar,
+        dan melihat catatan aktivitas.
     </p>
 
 </main>

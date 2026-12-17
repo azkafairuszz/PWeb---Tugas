@@ -85,6 +85,36 @@ $res = $conn->query($sql);
             overflow: auto;
         }
 
+        .export-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 12px 14px;
+            margin: 14px 0 18px;
+            background: #f8fafc;
+            border: 1px solid #dbe6f3;
+            border-radius: 10px;
+        }
+
+        .export-bar select {
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            max-width: none;
+        }
+
+        .btn-pdf {
+            background: #15803d;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            padding: 9px 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
         table {
             border-collapse: collapse;
             width: 100%;
@@ -111,6 +141,7 @@ $res = $conn->query($sql);
             color: white;
             border: 0;
             border-radius: 6px;
+            cursor: pointer;
         }
 
         .msg {
@@ -156,6 +187,31 @@ $res = $conn->query($sql);
 
     <?php endif; ?>
 
+    <form method="get" action="cetak_laporan.php" class="export-bar">
+
+        <strong>Export Laporan PDF:</strong>
+
+        <select name="status" aria-label="Filter status verifikasi">
+            <option value="">Semua Status</option>
+            <option value="Menunggu">Menunggu</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+            <option value="Ditolak">Ditolak</option>
+        </select>
+
+        <select name="jalur" aria-label="Filter jalur pendaftaran">
+            <option value="">Semua Jalur</option>
+            <option value="Zonasi">Zonasi</option>
+            <option value="Prestasi">Prestasi</option>
+            <option value="Afirmasi">Afirmasi</option>
+            <option value="Pindah Tugas">Pindah Tugas</option>
+        </select>
+
+        <button type="submit" class="btn-pdf">
+            Download Laporan PDF
+        </button>
+
+    </form>
+
     <table>
 
         <thead>
@@ -165,7 +221,7 @@ $res = $conn->query($sql);
                 <th>Identitas</th>
                 <th>Jalur</th>
                 <th>Foto</th>
-                <th>Status & Catatan</th>
+                <th>Status &amp; Catatan</th>
                 <th>Simpan</th>
             </tr>
 

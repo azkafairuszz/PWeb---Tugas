@@ -66,6 +66,11 @@ $pending = (int) $conn->query("
             border-radius: 8px;
             background: #0759bd;
             color: white;
+            text-decoration: none;
+        }
+
+        .btn-pdf {
+            background: #15803d;
         }
     </style>
 
@@ -112,6 +117,10 @@ $pending = (int) $conn->query("
 
     <a class="btn" href="verifikasi.php">
         Periksa Data Peserta
+    </a>
+
+    <a class="btn btn-pdf" href="cetak_laporan.php">
+        Download Laporan PDF
     </a>
 
     <a class="btn" href="../index.html">
